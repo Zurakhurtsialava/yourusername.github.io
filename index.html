@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Login</title>
+<style>
+    /* 🌙 Chill background and vibe */
+    body {
+        margin: 0;
+        font-family: 'Segoe UI', sans-serif;
+        background: linear-gradient(135deg, #a8edea, #fed6e3);
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+    }
+
+    /* Card container */
+    .login-card {
+        background: rgba(255, 255, 255, 0.85);
+        padding: 40px;
+        border-radius: 20px;
+        box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        text-align: center;
+        width: 320px;
+        animation: fadeIn 1.5s ease-in-out;
+    }
+
+    h2 {
+        margin-bottom: 30px;
+        font-weight: 400;
+        color: #333;
+        animation: slideDown 1s ease;
+    }
+
+    input {
+        width: 100%;
+        padding: 12px;
+        margin: 10px 0;
+        border-radius: 10px;
+        border: 1px solid #ccc;
+        outline: none;
+        transition: 0.3s;
+    }
+
+    input:focus {
+        border-color: #ff8c42;
+        box-shadow: 0 0 10px rgba(255,140,66,0.4);
+    }
+
+    button {
+        width: 100%;
+        padding: 12px;
+        margin-top: 15px;
+        border: none;
+        border-radius: 10px;
+        background: #ff8c42;
+        color: white;
+        font-size: 16px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        background: #ffb370;
+    }
+
+    p#message {
+        color: red;
+        margin-top: 15px;
+        min-height: 20px;
+    }
+
+    /* Animations */
+    @keyframes fadeIn {
+        from {opacity:0; transform: translateY(-20px);}
+        to {opacity:1; transform: translateY(0);}
+    }
+
+    @keyframes slideDown {
+        from {opacity:0; transform: translateY(-30px);}
+        to {opacity:1; transform: translateY(0);}
+    }
+
+    /* Admin Panel styles */
+    .admin-panel {
+        display: none;
+        text-align: center;
+        color: #333;
+        animation: fadeIn 1.5s ease-in-out;
+    }
+
+    .admin-panel h1 {
+        margin-bottom: 20px;
+    }
+
+    .logout-btn {
+        padding: 12px 30px;
+        border: none;
+        border-radius: 10px;
+        background: #ff8c42;
+        color: white;
+        font-size: 16px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .logout-btn:hover {
+        background: #ffb370;
+    }
+</style>
+</head>
+<body>
+
+<div class="login-card" id="loginCard">
+    <h2>Welcome, Admin</h2>
+    <input type="text" id="username" placeholder="Username">
+    <input type="password" id="password" placeholder="Password">
+    <button onclick="login()">Login</button>
+    <p id="message"></p>
+</div>
+
+<div class="admin-panel" id="adminPanel">
+    <h1>Hello Zura 👑</h1>
+    <p>This is your chill admin space.</p>
+    <button class="logout-btn" onclick="logout()">Logout</button>
+</div>
+
+<script>
+    function login() {
+        const user = document.getElementById("username").value.trim();
+        const pass = document.getElementById("password").value.trim();
+        const message = document.getElementById("message");
+
+        // ✅ Updated credentials
+        if (user === "1234zura" && pass === "iloveoranges") {
+            document.getElementById("loginCard").style.display = "none";
+            document.getElementById("adminPanel").style.display = "block";
+            message.textContent = "";
+        } else {
+            message.textContent = "Access Denied ❌";
+        }
+    }
+
+    function logout() {
+        document.getElementById("adminPanel").style.display = "none";
+        document.getElementById("loginCard").style.display = "block";
+        document.getElementById("username").value = "";
+        document.getElementById("password").value = "";
+        document.getElementById("message").textContent = "";
+    }
+</script>
+
+</body>
+</html>
